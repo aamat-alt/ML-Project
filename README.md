@@ -41,7 +41,7 @@ The project utilizes the **IBM Telco Customer Churn** dataset (`WA_Fn-UseC_-Telc
 - Serialized the winning pipeline (`churn_model_pipeline.joblib`) for reproducible inference and downstream comparison.
 
 ### 4. Deep Learning: Regularized PyTorch MLP (Part 4.1)
-- **Architecture:** Multi-Layer Perceptron (`Input -> Linear(128) -> BatchNorm -> ReLU -> Dropout(0.35) -> Linear(64) -> BatchNorm -> ReLU -> Dropout(0.25) -> Linear(1)`).
+- **Architecture:** Multi-Layer Perceptron (`Input -> Linear(128) -> BatchNorm -> ReLU -> Dropout(0.35) -> Linear(32) -> BatchNorm -> ReLU -> Dropout(0.25) -> Linear(1)`).
 - **Training & Regularization:** Carved out a stratified validation split from the training set only; trained using `BCEWithLogitsLoss(pos_weight=...)` to address class imbalance, `AdamW` optimizer with $L_2$ weight decay (`1e-2`), and Early Stopping restoring best validation weights.
 - **Held-Out Test Performance:** Achieved **0.8386 ROC-AUC** and **0.7914 Recall** on the untouched test set.
 
